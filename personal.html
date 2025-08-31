@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>პირადი გამოყენება - Silknet AI Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="header simple-header" role="banner">
+        <div class="header-nav">
+            <a href="index.html" class="back-link">← მთავარი</a>
+            <p class="brand">Buff Labs X Silknet</p>
+        </div>
+        <h1 class="page-title">AI პირადი გამოყენებისთვის</h1>
+        <div class="progress-bar">
+            <div class="progress-fill" data-progress="0"></div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <p class="page-intro">
+            მოგესალმებით AI-ის სამყაროში! ეს გზამკვლევი შექმნილია იმისთვის, რომ დაგეხმაროთ ხელოვნური ინტელექტის ათვისებაში პირადი მიზნებისთვის — იქნება ეს შემოქმედებითი პროექტები, ყოველდღიური ამოცანების გამარტივება თუ უბრალოდ ტექნოლოგიური სამყაროს უკეთ გაცნობა.
+        </p>
+        <div class="guide-container">
+            <!-- Beginner Level -->
+            <div class="guide-level">
+                <div class="level-header is-open" data-dropdown="personal-beginner">
+                    <span class="level-icon">🌱</span>
+                    <h3>1. დამწყები დონე - AI-ის საფუძვლები</h3>
+                    <span class="dropdown-arrow">▼</span>
+                </div>
+                <div class="level-content is-open" id="personal-beginner">
+                    <div class="lessons-grid">
+                        <div class="lesson-card interactive-lesson">
+                            <h4>ინტერაქტიული დემო: როგორ მუშაობს AI</h4>
+                            <p>გამოცადეთ AI-ის ფუნდამენტური კონცეფციები ვიზუალურ და ინტერაქტიულ გარემოში.</p>
+                            <div class="tabs" role="tablist" aria-label="AI დემონსტრაციები">
+                                <button class="tab is-active" role="tab" aria-selected="true" aria-controls="tab-nn" id="tabbtn-nn">ნეირონული ქსელი</button>
+                                <button class="tab" role="tab" aria-selected="false" aria-controls="tab-temp" id="tabbtn-temp">ტემპერატურა</button>
+                                <button class="tab" role="tab" aria-selected="false" aria-controls="tab-tokens" id="tabbtn-tokens">ტოკენები</button>
+                            </div>
+                            <div class="tab-panels">
+                                <div class="tab-panel is-active" id="tab-nn" role="tabpanel" aria-labelledby="tabbtn-nn">
+                                    <div class="panel-grid">
+                                        <div class="panel-main">
+                                            <canvas id="nn-canvas" width="720" height="380" aria-label="ნეირონული ქსელის ვიზუალიზაცია"></canvas>
+                                        </div>
+                                        <div class="panel-side">
+                                            <h3>შეიყვანე მახასიათებლები</h3>
+                                            <label>ფიცი 1 <input type="range" id="feat1" min="0" max="1" step="0.01" value="0.2"></label>
+                                            <label>ფიცი 2 <input type="range" id="feat2" min="0" max="1" step="0.01" value="0.6"></label>
+                                            <label>ფიცი 3 <input type="range" id="feat3" min="0" max="1" step="0.01" value="0.9"></label>
+                                            <div class="actions">
+                                                <button class="btn primary" id="btn-forward">გაშვება</button>
+                                                <button class="btn ghost" id="btn-rand">შემთხვევითი შეყვანა</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-panel" id="tab-temp" role="tabpanel" aria-labelledby="tabbtn-temp" hidden>
+                                    <div class="panel-grid">
+                                        <div class="panel-side">
+                                            <h3>ტემპერატურის ეფექტი</h3>
+                                            <p class="muted">0.0 = უფრო განსაზღვრული, 1.0+ = უფრო კრეატიული</p>
+                                            <label>ტემპერატურა <input type="range" id="temperature" min="0" max="1.5" step="0.05" value="0.7"></label>
+                                            <button class="btn primary" id="btn-generate">გენერაცია</button>
+                                        </div>
+                                        <div class="panel-main">
+                                            <h3>შედეგი</h3>
+                                            <div id="gen-output" class="output"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-panel" id="tab-tokens" role="tabpanel" aria-labelledby="tabbtn-tokens" hidden>
+                                    <div class="panel-grid">
+                                        <div class="panel-side">
+                                            <h3>დატოკენება</h3>
+                                            <textarea id="tok-input" rows="2" placeholder="მიუთითე ტექსტი…"></textarea>
+                                            <div class="stats"><span id="token-count">~0 ტოკენი</span></div>
+                                        </div>
+                                        <div class="panel-main">
+                                            <h3>ტოკენები</h3>
+                                            <div id="tokens" class="tokens"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lesson-card">
+                            <div class="lesson-header">
+                                <h4>რა არის ხელოვნური ინტელექტი?</h4>
+                                <span class="lesson-duration">15 წუთი</span>
+                            </div>
+                            <p>ჩაიხედეთ AI-ის კულისებში. გაიგეთ, როგორ დაიწყო ყველაფერი და რა არის მისი ძირითადი პრინციპები.</p>
+                            <div class="lesson-topics">
+                                <span class="topic">AI vs ML</span>
+                                <span class="topic">რეალური მაგალითები</span>
+                                <span class="topic">მითები და რეალობა</span>
+                            </div>
+                            <button class="btn primary">დაწყება</button>
+                        </div>
+                        <div class="lesson-card">
+                            <div class="lesson-header">
+                                <h4>AI ყოველდღიურობაში</h4>
+                                <span class="lesson-duration">20 წუთი</span>
+                            </div>
+                            <p>აღმოაჩინეთ, სად იმალება AI თქვენს ყოველდღიურ მოწყობილობებსა და აპლიკაციებში.</p>
+                            <div class="lesson-topics">
+                                <span class="topic">სმარტფონი</span>
+                                <span class="topic">სოც. მედია</span>
+                                <span class="topic">რეკომენდაციები</span>
+                            </div>
+                            <button class="btn ghost">დაწყება</button>
+                        </div>
+                        <div class="lesson-card">
+                            <div class="lesson-header">
+                                <h4>პირველი ნაბიჯები ChatGPT-თან</h4>
+                                <span class="lesson-duration">25 წუთი</span>
+                            </div>
+                            <p>ისწავლეთ, როგორ "ესაუბროთ" AI-ს ისე, რომ საუკეთესო პასუხები მიიღოთ თქვენს კითხვებზე.</p>
+                            <div class="lesson-topics">
+                                <span class="topic">პრომპტის ხელოვნება</span>
+                                <span class="topic">კითხვების დასმა</span>
+                                <span class="topic">შედეგების გაუმჯობესება</span>
+                            </div>
+                            <button class="btn ghost">დაწყება</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Intermediate Level -->
+            <div class="guide-level">
+                <div class="level-header" data-dropdown="personal-intermediate">
+                    <span class="level-icon">🚀</span>
+                    <h3>2. შუალედური დონე - შემოქმედებითი AI</h3>
+                    <span class="dropdown-arrow">▼</span>
+                </div>
+                <div class="level-content" id="personal-intermediate">
+                    <div class="lessons-grid">
+                        <div class="lesson-card">
+                            <div class="lesson-header">
+                                <h4>სურათების გენერაცია</h4>
+                                <span class="lesson-duration">30 წუთი</span>
+                            </div>
+                            <p>აქციეთ თქვენი იდეები ვიზუალურ ნამუშევრებად DALL-E-სა და Midjourney-ის დახმარებით.</p>
+                            <div class="lesson-topics">
+                                <span class="topic">DALL-E შესავალი</span>
+                                <span class="topic">სტილის პრომპტები</span>
+                                <span class="topic">ქართული მოტივები</span>
+                            </div>
+                            <button class="btn ghost">დაწყება</button>
+                        </div>
+                        <div class="lesson-card">
+                            <div class="lesson-header">
+                                <h4>AI ტექსტური აღზრდა</h4>
+                                <span class="lesson-duration">35 წუთი</span>
+                            </div>
+                            <p>გამოიყენეთ AI, როგორც თქვენი პირადი მწერალი ბლოგებისთვის, მოთხრობებისა თუ პოეზიისთვის.</p>
+                            <div class="lesson-topics">
+                                <span class="topic">ქართული ლიტერატურა</span>
+                                <span class="topic">სტილის იმიტაცია</span>
+                                <span class="topic">თანამშრომლობითი წერა</span>
+                            </div>
+                            <button class="btn ghost">დაწყება</button>
+                        </div>
+                        <div class="lesson-card">
+                            <div class="lesson-header">
+                                <h4>ვიდეო და აუდიო AI</h4>
+                                <span class="lesson-duration">40 წუთი</span>
+                            </div>
+                            <p>შექმენით უნიკალური მუსიკა, ხმები და ვიდეო კონტენტი ხელოვნური ინტელექტის საშუალებით.</p>
+                            <div class="lesson-topics">
+                                <span class="topic">ხმის კლონირება</span>
+                                <span class="topic">მუსიკის გენერაცია</span>
+                                <span class="topic">ვიდეო რედაქტირება</span>
+                            </div>
+                            <button class="btn ghost">დაწყება</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advanced Level -->
+            <div class="guide-level">
+                <div class="level-header" data-dropdown="personal-advanced">
+                    <span class="level-icon">⚡</span>
+                    <h3>3. მოწინავე დონე - პროექტები და ავტომატიზაცია</h3>
+                    <span class="dropdown-arrow">▼</span>
+                </div>
+                <div class="level-content" id="personal-advanced">
+                    <div class="lessons-grid">
+                        <div class="lesson-card">
+                            <div class="lesson-header">
+                                <h4>პირადი AI ასისტენტი</h4>
+                                <span class="lesson-duration">60 წუთი</span>
+                            </div>
+                            <p>ააწყვეთ პერსონალური AI ასისტენტი, რომელიც გაგიმარტივებთ ყოველდღიურ რუტინულ ამოცანებს.</p>
+                            <div class="lesson-topics">
+                                <span class="topic">კასტომ GPT</span>
+                                <span class="topic">ავტომატიზაცია</span>
+                                <span class="topic">API ინტეგრაცია</span>
+                            </div>
+                            <button class="btn ghost">დაწყება</button>
+                        </div>
+                        <div class="lesson-card">
+                            <div class="lesson-header">
+                                <h4>მონაცემების ანალიზი</h4>
+                                <span class="lesson-duration">45 წუთი</span>
+                            </div>
+                            <p>გამოიყენეთ AI თქვენი პირადი მონაცემების (ფინანსები, ჯანმრთელობა) გასაანალიზებლად.</p>
+                            <div class="lesson-topics">
+                                <span class="topic">ფინანსური ტრენდები</span>
+                                <span class="topic">ჯანმრთელობის ტრეკინგი</span>
+                                <span class="topic">სწავლის ოპტიმიზაცია</span>
+                            </div>
+                            <button class="btn ghost">დაწყება</button>
+                        </div>
+                        <div class="lesson-card">
+                            <div class="lesson-header">
+                                <h4>AI-ით ენების სწავლა</h4>
+                                <span class="lesson-duration">50 წუთი</span>
+                            </div>
+                            <p>დააჩქარეთ ახალი ენის შესწავლა AI-ზე დაფუძნებული ინტერაქტიული სავარჯიშოებით.</p>
+                            <div class="lesson-topics">
+                                <span class="topic">კონვერსაციური პრაქტიკა</span>
+                                <span class="topic">გრამატიკის დასწავლა</span>
+                                <span class="topic">თარგმანის ხელსაწყოები</span>
+                            </div>
+                            <button class="btn ghost">დაწყება</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Silknet AI Academy. ყველა უფლება დაცულია.</p>
+    </footer>
+
+    <script defer src="script.js"></script>
+</body>
+</html>

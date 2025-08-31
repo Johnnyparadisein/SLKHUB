@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ბიზნესი & კარიერა - Silknet AI Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="header simple-header" role="banner">
+        <div class="header-nav">
+            <a href="index.html" class="back-link">← მთავარი</a>
+            <p class="brand">Buff Labs X Silknet</p>
+        </div>
+        <h1 class="page-title">AI ბიზნესისთვის</h1>
+        <div class="progress-bar">
+            <div class="progress-fill" data-progress="0"></div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <p class="page-intro">
+            გაზარდეთ თქვენი ბიზნესის პოტენციალი AI-ის დახმარებით. ეს გზამკვლევი დაგეხმარებათ გაიგოთ, როგორ გამოიყენოთ ხელოვნური ინტელექტი სტრატეგიული უპირატესობის მოსაპოვებლად, პროცესების ოპტიმიზაციისთვის და ინოვაციური პროდუქტების შესაქმნელად.
+        </p>
+        <div class="guide-container">
+            <!-- Strategy Level -->
+            <div class="guide-level">
+                <div class="level-header is-open" data-dropdown="business-strategy">
+                    <span class="level-icon">🎯</span>
+                    <h3>1. AI სტრატეგია და დაგეგმვა</h3>
+                    <span class="dropdown-arrow">▼</span>
+                </div>
+                <div class="level-content is-open" id="business-strategy">
+                    <div class="lessons-grid">
+                        <div class="lesson-card interactive-lesson">
+                            <h4>ინტერაქტიული დემო: როგორ მუშაობს AI</h4>
+                            <p>გამოცადეთ AI-ის ფუნდამენტური კონცეფციები ვიზუალურ და ინტერაქტიულ გარემოში.</p>
+                            <div class="tabs" role="tablist" aria-label="AI დემონსტრაციები">
+                                <button class="tab is-active" role="tab" aria-selected="true" aria-controls="tab-nn" id="tabbtn-nn">ნეირონული ქსელი</button>
+                                <button class="tab" role="tab" aria-selected="false" aria-controls="tab-temp" id="tabbtn-temp">ტემპერატურა</button>
+                                <button class="tab" role="tab" aria-selected="false" aria-controls="tab-tokens" id="tabbtn-tokens">ტოკენები</button>
+                            </div>
+                            <div class="tab-panels">
+                                <div class="tab-panel is-active" id="tab-nn" role="tabpanel" aria-labelledby="tabbtn-nn">
+                                    <div class="panel-grid">
+                                        <div class="panel-main">
+                                            <canvas id="nn-canvas" width="720" height="380" aria-label="ნეირონული ქსელის ვიზუალიზაცია"></canvas>
+                                        </div>
+                                        <div class="panel-side">
+                                            <h3>შეიყვანე მახასიათებლები</h3>
+                                            <label>ფიცი 1 <input type="range" id="feat1" min="0" max="1" step="0.01" value="0.2"></label>
+                                            <label>ფიცი 2 <input type="range" id="feat2" min="0" max="1" step="0.01" value="0.6"></label>
+                                            <label>ფიცი 3 <input type="range" id="feat3" min="0" max="1" step="0.01" value="0.9"></label>
+                                            <div class="actions">
+                                                <button class="btn primary" id="btn-forward">გაშვება</button>
+                                                <button class="btn ghost" id="btn-rand">შემთხვევითი შეყვანა</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-panel" id="tab-temp" role="tabpanel" aria-labelledby="tabbtn-temp" hidden>
+                                    <div class="panel-grid">
+                                        <div class="panel-side">
+                                            <h3>ტემპერატურის ეფექტი</h3>
+                                            <p class="muted">0.0 = უფრო განსაზღვრული, 1.0+ = უფრო კრეატიული</p>
+                                            <label>ტემპერატურა <input type="range" id="temperature" min="0" max="1.5" step="0.05" value="0.7"></label>
+                                            <button class="btn primary" id="btn-generate">გენერაცია</button>
+                                        </div>
+                                        <div class="panel-main">
+                                            <h3>შედეგი</h3>
+                                            <div id="gen-output" class="output"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-panel" id="tab-tokens" role="tabpanel" aria-labelledby="tabbtn-tokens" hidden>
+                                    <div class="panel-grid">
+                                        <div class="panel-side">
+                                            <h3>დატოკენება</h3>
+                                            <textarea id="tok-input" rows="2" placeholder="მიუთითე ტექსტი…"></textarea>
+                                            <div class="stats"><span id="token-count">~0 ტოკენი</span></div>
+                                        </div>
+                                        <div class="panel-main">
+                                            <h3>ტოკენები</h3>
+                                            <div id="tokens" class="tokens"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lesson-card">
+                            <div class="lesson-header">
+                                <h4>AI მზადყოფნის შეფასება</h4>
+                                <span class="lesson-duration">30 წუთი</span>
+                            </div>
+                            <p>დაადგინეთ, რამდენად მზად არის თქვენი კომპანია AI-ის ინტეგრაციისთვის და რა ნაბიჯებია საჭირო.</p>
+                            <div class="lesson-topics">
+                                <span class="topic">მზადყოფნის ჩექლისტი</span>
+                                <span class="topic">რესურსების შეფასება</span>
+                                <span class="topic">რისკების იდენტიფიცირება</span>
+                            </div>
+                            <button class="btn primary">დაწყება</button>
+                        </div>
+                        <div class="lesson-card">
+                            <div class="lesson-header">
+                                <h4>AI ROI კალკულაცია</h4>
+                                <span class="lesson-duration">40 წუთი</span>
+                            </div>
+                            <p>ისწავლეთ, როგორ გაზომოთ AI პროექტების ფინანსური უკუგება და დაასაბუთოთ ინვესტიცია.</p>
+                            <div class="lesson-topics">
+                                <span class="topic">ღირებულების მოდელები</span>
+                                <span class="topic">ხარჯების პროგნოზი</span>
+                                <span class="topic">მომგებიანობის მეტრიკები</span>
+                            </div>
+                            <button class="btn ghost">დაწყება</button>
+                        </div>
+                        <div class="lesson-card">
+                            <div class="lesson-header">
+                                <h4>AI კომპეტენციების რუკა</h4>
+                                <span class="lesson-duration">35 წუთი</span>
+                            </div>
+                            <p>განსაზღვრეთ, რა ცოდნა და უნარები სჭირდება თქვენს გუნდს AI-ის ეფექტურად გამოსაყენებლად.</p>
+                            <div class="lesson-topics">
+                                <span class="topic">გუნდის ანალიზი</span>
+                                <span class="topic">უნარების ნაკლოვანებები</span>
+                                <span class="topic">სწავლების გეგმა</span>
+                            </div>
+                            <button class="btn ghost">დაწყება</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Implementation Level -->
+            <div class="guide-level">
+                <div class="level-header" data-dropdown="business-implementation">
+                    <span class="level-icon">⚙️</span>
+                    <h3>2. AI იმპლემენტაცია და ინტეგრაცია</h3>
+                    <span class="dropdown-arrow">▼</span>
+                </div>
+                <div class="level-content" id="business-implementation">
+                    <div class="lessons-grid">
+                        <div class="lesson-card">
+                            <div class="lesson-header">
+                                <h4>მომხმარებელთა მომსახურება</h4>
+                                <span class="lesson-duration">45 წუთი</span>
+                            </div>
+                            <p>აამაღლეთ მომხმარებელთა კმაყოფილება AI-ზე დაფუძნებული ჩატბოტებისა და ავტომატიზაციის გზით.</p>
+                            <div class="lesson-topics">
+                                <span class="topic">ჩატბოტის განვითარება</span>
+                                <span class="topic">NLP ალგორითმები</span>
+                                <span class="topic">მომხმარებელთა გამოცდილება</span>
+                            </div>
+                            <button class="btn ghost">დაწყება</button>
+                        </div>
+                        <div class="lesson-card">
+                            <div class="lesson-header">
+                                <h4>მარკეტინგი და გაყიდვები</h4>
+                                <span class="lesson-duration">50 წუთი</span>
+                            </div>
+                            <p>გაზარდეთ გაყიდვები და მარკეტინგული კამპანიების ეფექტურობა AI ანალიტიკის გამოყენებით.</p>
+                            <div class="lesson-topics">
+                                <span class="topic">პერსონალიზაცია</span>
+                                <span class="topic">პროგნოზული ანალიტიკა</span>
+                                <span class="topic">A/B ტესტირება</span>
+                            </div>
+                            <button class="btn ghost">დაწყება</button>
+                        </div>
+                        <div class="lesson-card">
+                            <div class="lesson-header">
+                                <h4>ოპერაციული ეფექტიანობა</h4>
+                                <span class="lesson-duration">55 წუთი</span>
+                            </div>
+                            <p>შეამცირეთ ხარჯები და გაზარდეთ პროდუქტიულობა შიდა პროცესების AI ავტომატიზაციით.</p>
+                            <div class="lesson-topics">
+                                <span class="topic">პროცესების ავტომატიზაცია</span>
+                                <span class="topic">გადაწყვეტილების მხარდაჭერა</span>
+                                <span class="topic">წარმადობის მონიტორინგი</span>
+                            </div>
+                            <button class="btn ghost">დაწყება</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scale Level -->
+            <div class="guide-level">
+                <div class="level-header" data-dropdown="business-scale">
+                    <span class="level-icon">📈</span>
+                    <h3>3. მასშტაბირება და ოპტიმიზაცია</h3>
+                    <span class="dropdown-arrow">▼</span>
+                </div>
+                <div class="level-content" id="business-scale">
+                    <div class="lessons-grid">
+                        <div class="lesson-card">
+                            <div class="lesson-header">
+                                <h4>AI გუნდის ფორმირება</h4>
+                                <span class="lesson-duration">40 წუთი</span>
+                            </div>
+                            <p>ისწავლეთ, როგორ შექმნათ და მართოთ მაღალკვალიფიციური გუნდი AI პროექტებისთვის.</p>
+                            <div class="lesson-topics">
+                                <span class="topic">როლების განსაზღვრა</span>
+                                <span class="topic">მენეჯმენტის ინსტრუმენტები</span>
+                                <span class="topic">KPI-ების დაყენება</span>
+                            </div>
+                            <button class="btn ghost">დაწყება</button>
+                        </div>
+                        <div class="lesson-card">
+                            <div class="lesson-header">
+                                <h4>ეთიკური AI</h4>
+                                <span class="lesson-duration">35 წუთი</span>
+                            </div>
+                            <p>აირიდეთ პოტენციური რისკები AI-ის ეთიკური და პასუხისმგებლიანი გამოყენების პრინციპებით.</p>
+                            <div class="lesson-topics">
+                                <span class="topic">მიკერძოების თავიდან ასაცილებლად</span>
+                                <span class="topic">კონფიდენციალურობა</span>
+                                <span class="topic">რეგულაციები</span>
+                            </div>
+                            <button class="btn ghost">დაწყება</button>
+                        </div>
+                        <div class="lesson-card">
+                            <div class="lesson-header">
+                                <h4>AI ტრენდები და მომავალი</h4>
+                                <span class="lesson-duration">30 წუთი</span>
+                            </div>
+                            <p>იყავით ერთი ნაბიჯით წინ კონკურენტებზე, გაეცანით AI-ის უახლეს ტენდენციებს.</p>
+                            <div class="lesson-topics">
+                                <span class="topic">ამჟამინდელი ტრენდები</span>
+                                <span class="topic">მომავლის პროგნოზები</span>
+                                <span class="topic">სტრატეგიული დაგეგმვა</span>
+                            </div>
+                            <button class="btn ghost">დაწყება</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Silknet AI Academy. ყველა უფლება დაცულია.</p>
+    </footer>
+
+    <script defer src="script.js"></script>
+</body>
+</html>
